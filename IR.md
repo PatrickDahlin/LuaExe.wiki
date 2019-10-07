@@ -16,3 +16,5 @@ stack:
   - mov [rsp-0], r10
 ```
 Note that this example doesn't necessarily represent the notation that is used in the lua tables.
+
+All computations use registers 10 and 11 for consistency and simplicity, this may change in the future
