@@ -5,10 +5,14 @@ This step also figures out the stack-allocated variables and their locations whi
 The structure of the IR is as follows:
 ```
 stack:
-  - name: "a", size: 64
-  - name: "b", size: 64
-  - mov: [rsp-0], 1
-  - mov: [rsp-64], 4
-  - add [rsp-0], [rsp-64]
+  - alloc: 64 "a"
+  - mov: [rsp-0], 1   # a = 1
+  - alloc: 64 "b"
+  - mov: [rsp-0], 8   # b = 8
+  - mov: r10, [rsp-0]
+  - mov: r11, [rsp-64]
+  - add: r10, r11     # c = b + a 
+  - alloc: 64 "c"
+  - mov [rsp-0], r10
 ```
 Note that this example doesn't necessarily represent the notation that is used in the lua tables.
