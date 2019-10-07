@@ -2,7 +2,7 @@ After the AST is generated and the syntax is validated we can start generating I
 The reason for the use of an Intermediate Representation is to get a structured data object that has more specific instruction-like syntax and can be optimized/reordered for faster runtimes.
 This step also figures out the stack-allocated variables and their locations which will be needed when assembling.
 
-The structure of the IR is as follows:
+The structure of the IR is as shown below using 3 example lines of code:
 ```
 stack:
   - alloc: 64 "a"
